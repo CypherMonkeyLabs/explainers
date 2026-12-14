@@ -1,0 +1,618 @@
+1
+00:00:00,542 --> 00:00:04,080
+Six databases. One city.
+
+2
+00:00:04,100 --> 00:00:06,493
+One picture each, so it sticks for life.
+
+3
+00:00:06,601 --> 00:00:10,496
+These are the six databases in the Omarchy
+installer, and each one runs in its
+
+4
+00:00:10,516 --> 00:00:11,625
+own Docker container.
+
+5
+00:00:11,750 --> 00:00:16,833
+For each one, you get the history, the job
+it does, real examples, and starter commands.
+
+6
+00:00:16,960 --> 00:00:21,460
+Then we fix the four errors everyone hits,
+and finish with six interview questions.
+
+7
+00:00:21,591 --> 00:00:24,859
+Town Hall. The shop counter.
+
+8
+00:00:24,879 --> 00:00:28,066
+Its twin. A sticky note.
+
+9
+00:00:28,086 --> 00:00:31,351
+A box of documents. And
+the corporate office.
+
+10
+00:00:32,226 --> 00:00:35,776
+First stop, Town Hall: PostgreSQL.
+
+11
+00:00:35,796 --> 00:00:38,325
+Strict, reliable, and the default pick.
+
+12
+00:00:38,441 --> 00:00:43,857
+It began in 1986 as the POSTGRES research
+project at Berkeley, led by Michael Stonebraker.
+
+13
+00:00:43,987 --> 00:00:50,374
+SQL arrived in 1994 as Postgres95,
+and in 1996 it became PostgreSQL.
+
+14
+00:00:50,494 --> 00:00:54,955
+It's relational: tables with clear rules,
+queried with SQL, under a permissive
+
+15
+00:00:54,975 --> 00:00:56,151
+open-source license.
+
+16
+00:00:56,279 --> 00:01:01,512
+Use it for web apps, analytics, maps with
+PostGIS, even JSON right next to your tables.
+
+17
+00:01:01,644 --> 00:01:06,048
+Skip it only when a tutorial names another
+database, or you just need a tiny cache.
+
+18
+00:01:06,176 --> 00:01:09,476
+Instagram, Reddit, and
+Atlassian all run on Postgres.
+
+19
+00:01:09,608 --> 00:01:14,953
+Connect with psql. Pass the loopback address
+with -h, and log in as the postgres user.
+
+20
+00:01:15,081 --> 00:01:19,839
+Create a database, connect to it with
+\c, and make a table with a primary key.
+
+21
+00:01:19,957 --> 00:01:24,006
+Insert a row, select it back,
+and \dt lists your tables.
+
+22
+00:01:24,893 --> 00:01:26,724
+Next, the busy shop counter:
+
+23
+00:01:26,744 --> 00:01:29,082
+MySQL, the classic web database.
+
+24
+00:01:29,213 --> 00:01:33,730
+Monty Widenius and David
+Axmark released it in 1995.
+
+25
+00:01:33,750 --> 00:01:35,724
+It's named after Monty's daughter, My.
+
+26
+00:01:35,860 --> 00:01:42,309
+Sun bought MySQL in 2008, and in 2009,
+Oracle moved to buy Sun, MySQL included.
+
+27
+00:01:42,436 --> 00:01:47,274
+It's relational SQL, like Town Hall,
+with a GPL community edition, and a
+
+28
+00:01:47,294 --> 00:01:48,668
+commercial one from Oracle.
+
+29
+00:01:48,794 --> 00:01:53,629
+Use it for WordPress, a classic Linux web
+stack, or a host that already expects it.
+
+30
+00:01:53,771 --> 00:01:57,911
+Skip it when you need the richest SQL
+features, and never use it as a cache.
+
+31
+00:01:58,033 --> 00:02:01,607
+GitHub, YouTube, and Shopify
+all grew huge on MySQL.
+
+32
+00:02:01,740 --> 00:02:04,288
+Connect with the mysql client.
+
+33
+00:02:04,308 --> 00:02:07,748
+Pass the loopback address with
+-h, not the word localhost.
+
+34
+00:02:07,873 --> 00:02:14,198
+On Linux, localhost means a socket file, but
+the container only listens on TCP port 3306.
+
+35
+00:02:14,328 --> 00:02:20,803
+Then: create a database, use it, create
+a table, insert, and select. Plain SQL
+
+36
+00:02:21,683 --> 00:02:24,083
+Right next door is the twin: MariaDB
+
+37
+00:02:24,208 --> 00:02:28,890
+Monty started it in April 2009, the same
+day Oracle announced it would buy Sun.
+
+38
+00:02:29,013 --> 00:02:33,381
+It's named after his younger daughter, Maria,
+and the first release shipped that October.
+
+39
+00:02:33,509 --> 00:02:39,195
+The goal: stay fully open source under GPL
+version two, as a drop-in replacement for MySQL.
+
+40
+00:02:39,327 --> 00:02:43,540
+Use it when you want MySQL compatibility
+without Oracle, or your Linux distro
+
+41
+00:02:43,560 --> 00:02:44,684
+ships it by default.
+
+42
+00:02:44,826 --> 00:02:48,223
+Skip it when a vendor
+requires official MySQL.
+
+43
+00:02:48,243 --> 00:02:50,408
+The twins have drifted
+apart over the years.
+
+44
+00:02:50,528 --> 00:02:54,507
+Wikipedia, WordPress.com, and
+Google have all used MariaDB
+
+45
+00:02:54,624 --> 00:02:58,481
+The client is called mariadb,
+and the same SQL works.
+
+46
+00:02:58,501 --> 00:03:00,460
+Check the version and list databases.
+
+47
+00:03:00,578 --> 00:03:05,766
+Watch out: Omarchy maps both twins
+to port 3306, so run one at a time.
+
+48
+00:03:06,650 --> 00:03:09,255
+Now look at your desk:
+the sticky note is Redis.
+
+49
+00:03:09,387 --> 00:03:14,281
+Salvatore Sanfilippo, known
+as antirez, built it in 2009.
+
+50
+00:03:14,301 --> 00:03:16,277
+The name means Remote Dictionary Server.
+
+51
+00:03:16,404 --> 00:03:21,287
+It keeps keys and values in
+memory, plus lists, sets, and more.
+
+52
+00:03:21,307 --> 00:03:22,753
+That's why it's so fast.
+
+53
+00:03:22,885 --> 00:03:27,569
+Use it for caches, login sessions,
+rate limits, queues, and leaderboards.
+
+54
+00:03:27,678 --> 00:03:31,703
+Don't make it your only record of data you
+can't lose, or of data bigger than RAM.
+
+55
+00:03:31,829 --> 00:03:33,809
+GitHub and Instagram were early users.
+
+56
+00:03:33,954 --> 00:03:38,235
+Connect with redis-cli on port 6379.
+
+57
+00:03:38,255 --> 00:03:39,927
+Ping it, and it answers pong.
+
+58
+00:03:40,055 --> 00:03:45,001
+Set a session key that expires in sixty seconds,
+get it back, and check its time to live.
+
+59
+00:03:45,118 --> 00:03:48,103
+INCR bumps a counter in one step.
+
+60
+00:03:48,123 --> 00:03:50,301
+Perfect for page views and rate limits.
+
+61
+00:03:51,173 --> 00:03:54,235
+This building is a box
+of loose papers: MongoDB
+
+62
+00:03:54,378 --> 00:04:00,235
+10gen was founded in 2007 by DoubleClick
+veterans, and launched MongoDB in 2009.
+
+63
+00:04:00,360 --> 00:04:02,695
+The name comes from humongous.
+
+64
+00:04:02,715 --> 00:04:06,183
+In 2013, the company
+renamed itself MongoDB
+
+65
+00:04:06,303 --> 00:04:10,552
+Instead of rigid tables, it stores
+JSON-like documents, and each one can have a
+
+66
+00:04:10,572 --> 00:04:11,460
+different shape.
+
+67
+00:04:11,480 --> 00:04:13,465
+The server license is SSPL:
+
+68
+00:04:13,485 --> 00:04:16,153
+source-available, but not OSI open source.
+
+69
+00:04:16,280 --> 00:04:19,247
+Use it for nested data whose shape
+keeps changing while you build.
+
+70
+00:04:19,375 --> 00:04:22,901
+Avoid it for highly relational
+data with strict rules.
+
+71
+00:04:22,921 --> 00:04:24,147
+That's Town Hall's job.
+
+72
+00:04:24,277 --> 00:04:27,606
+Adobe, Forbes, and Coinbase
+have official case studies.
+
+73
+00:04:27,738 --> 00:04:34,722
+Connect with mongosh. Omarchy creates an admin
+user, so pass -u admin, and -p to be prompted.
+
+74
+00:04:34,854 --> 00:04:39,206
+Switch with use city, insert a
+document, then find it by tag.
+
+75
+00:04:39,226 --> 00:04:40,628
+No table needed first.
+
+76
+00:04:41,508 --> 00:04:43,174
+Last, the corporate office:
+
+77
+00:04:43,194 --> 00:04:44,770
+Microsoft SQL Server.
+
+78
+00:04:44,908 --> 00:04:50,452
+Version 1.0 shipped in 1989,
+built with Sybase and Ashton-Tate.
+
+79
+00:04:50,472 --> 00:04:52,323
+Today it runs on Windows and Linux.
+
+80
+00:04:52,446 --> 00:04:56,152
+It's relational and commercial, with
+a free Express edition, and a free
+
+81
+00:04:56,172 --> 00:04:58,224
+Developer edition for development only.
+
+82
+00:04:58,351 --> 00:05:03,412
+Use it in Windows, .NET, or Dynamics shops,
+where it fits the whole Microsoft stack.
+
+83
+00:05:03,547 --> 00:05:07,246
+Skip it for a personal Linux project
+that wants a free, open default.
+
+84
+00:05:07,373 --> 00:05:10,797
+Stack Overflow has famously
+run on SQL Server for years.
+
+85
+00:05:10,926 --> 00:05:14,382
+Connect with sqlcmd as the sa user.
+
+86
+00:05:14,402 --> 00:05:16,437
+Leave out the password,
+and it prompts you.
+
+87
+00:05:16,571 --> 00:05:19,813
+Type your T-SQL, then GO on
+its own line to run the batch.
+
+88
+00:05:20,682 --> 00:05:22,383
+Here's the whole city on one board.
+
+89
+00:05:22,490 --> 00:05:26,406
+Ports to memorize: Postgres, 5432.
+
+90
+00:05:26,426 --> 00:05:29,488
+MySQL and MariaDB, 3306.
+
+91
+00:05:29,615 --> 00:05:35,665
+Redis, 6379. MongoDB, 27017.
+
+92
+00:05:35,685 --> 00:05:37,930
+SQL Server, 1433.
+
+93
+00:05:38,057 --> 00:05:40,723
+Picking one? Cache or sessions:
+
+94
+00:05:40,743 --> 00:05:44,473
+Redis. Messy JSON: Mongo.
+
+95
+00:05:44,493 --> 00:05:46,573
+Microsoft shop: SQL Server.
+
+96
+00:05:46,700 --> 00:05:50,014
+WordPress: MySQL, or its twin.
+
+97
+00:05:50,034 --> 00:05:51,783
+Anything else: Postgres.
+
+98
+00:05:52,669 --> 00:05:56,569
+Now, the four errors everyone hits,
+and how to fix them in seconds.
+
+99
+00:05:56,683 --> 00:05:59,125
+One: connection refused.
+
+100
+00:05:59,145 --> 00:06:01,285
+Nothing is listening
+on that host and port.
+
+101
+00:06:01,414 --> 00:06:04,163
+Check the container with docker ps.
+
+102
+00:06:04,183 --> 00:06:07,192
+If it exited, start it by
+name, then read its logs.
+
+103
+00:06:07,320 --> 00:06:13,357
+Two: wrong port. List listening ports
+with ss -ltn, and match the defaults.
+
+104
+00:06:13,475 --> 00:06:17,889
+If Docker says the port is already
+allocated, another database, often the twin,
+
+105
+00:06:17,909 --> 00:06:18,858
+already owns it.
+
+106
+00:06:18,975 --> 00:06:21,747
+Three: can't connect through socket.
+
+107
+00:06:21,767 --> 00:06:24,164
+The client tried a socket file.
+
+108
+00:06:24,184 --> 00:06:26,186
+Add the loopback address with -h.
+
+109
+00:06:26,302 --> 00:06:29,840
+Four: authentication. Check the user name:
+
+110
+00:06:29,860 --> 00:06:32,343
+postgres, root, admin, or sa.
+
+111
+00:06:32,471 --> 00:06:36,245
+For Mongo, authenticate
+against the admin database.
+
+112
+00:06:36,265 --> 00:06:39,485
+For a sqlcmd encryption error, add -No.
+
+113
+00:06:39,616 --> 00:06:43,851
+So: running, port, host, user, logs.
+
+114
+00:06:43,871 --> 00:06:45,517
+In that order, every time.
+
+115
+00:06:46,396 --> 00:06:50,087
+Interview round. Six
+questions, quick answers.
+
+116
+00:06:50,216 --> 00:06:53,389
+Question one: SQL versus NoSQL.
+
+117
+00:06:53,409 --> 00:06:54,406
+How do you choose?
+
+118
+00:06:54,536 --> 00:06:58,381
+SQL for structured, related
+data with strict rules.
+
+119
+00:06:58,401 --> 00:07:03,589
+NoSQL, like Mongo or Redis, when the
+shape is flexible, or speed matters most.
+
+120
+00:07:03,718 --> 00:07:06,242
+Two: what is a primary key?
+
+121
+00:07:06,262 --> 00:07:10,399
+A column that uniquely identifies each
+row, like the id in our places table.
+
+122
+00:07:10,512 --> 00:07:14,144
+Three: why is Redis fast,
+and what's the catch?
+
+123
+00:07:14,164 --> 00:07:16,809
+It lives in memory. The catch:
+
+124
+00:07:16,829 --> 00:07:19,322
+RAM is limited, so don't
+make it your only record.
+
+125
+00:07:19,440 --> 00:07:22,601
+Four: MySQL versus MariaDB?
+
+126
+00:07:22,621 --> 00:07:27,507
+MariaDB is a 2009 open-source
+fork by MySQL's creator.
+
+127
+00:07:27,527 --> 00:07:29,413
+Same roots, but they've diverged.
+
+128
+00:07:29,540 --> 00:07:32,265
+Five: when would you avoid Mongo?
+
+129
+00:07:32,285 --> 00:07:35,909
+When data is highly
+relational, with strict rules.
+
+130
+00:07:35,929 --> 00:07:37,454
+Use a SQL database.
+
+131
+00:07:37,582 --> 00:07:41,911
+Six: an app gets
+connection refused on 5432.
+
+132
+00:07:41,931 --> 00:07:47,709
+Your steps? Is it running, is it listening
+on that port, the right host, then the logs.
+
+133
+00:07:48,578 --> 00:07:51,727
+The rule for life: Postgres by default.
+
+134
+00:07:51,747 --> 00:07:55,583
+Redis for speed. Mongo for messy data.
+
+135
+00:07:55,603 --> 00:07:57,705
+SQL Server for Microsoft shops.
+
+136
+00:07:57,838 --> 00:08:02,767
+Review it tomorrow, then in three, seven,
+and thirty days, and the city stays with you.
+
+137
+00:08:02,900 --> 00:08:03,938
+Learn it for life.
+

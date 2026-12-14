@@ -1,0 +1,1084 @@
+1
+00:00:00,441 --> 00:00:03,077
+Why does every engineer still learn OSI and
+
+2
+00:00:03,077 --> 00:00:05,759
+TCP/IP in 2026?
+
+3
+00:00:05,873 --> 00:00:07,407
+In five short episodes,
+
+4
+00:00:07,407 --> 00:00:09,600
+we'll climb from a child's explanation to
+
+5
+00:00:09,600 --> 00:00:12,020
+the byte math behind real networks.
+
+6
+00:00:13,241 --> 00:00:15,400
+OSI was published in 1984.
+
+7
+00:00:15,525 --> 00:00:19,400
+The TCP/IP host requirements date from 1989.
+
+8
+00:00:19,514 --> 00:00:21,002
+They survive because they answer the
+
+9
+00:00:21,002 --> 00:00:23,457
+question every network problem asks:
+
+10
+00:00:23,616 --> 00:00:25,286
+which part of the system is responsible for
+
+11
+00:00:25,286 --> 00:00:25,923
+this?
+
+12
+00:00:26,841 --> 00:00:28,489
+And everyone still starts here.
+
+13
+00:00:28,591 --> 00:00:31,670
+CompTIA Network+ opens with the OSI model.
+
+14
+00:00:31,795 --> 00:00:34,500
+Cisco's CCNA puts network fundamentals at
+
+15
+00:00:34,500 --> 00:00:35,557
+20 percent.
+
+16
+00:00:35,670 --> 00:00:38,375
+In the cloud, load balancers are sold as
+
+17
+00:00:38,375 --> 00:00:40,318
+layer 4 or layer 7.
+
+18
+00:00:40,443 --> 00:00:42,875
+And firewalls and zero trust are defined by
+
+19
+00:00:42,875 --> 00:00:44,205
+which headers they can see.
+
+20
+00:00:45,108 --> 00:00:47,005
+The real gift is a way of thinking.
+
+21
+00:00:47,119 --> 00:00:48,119
+Is the signal there?
+
+22
+00:00:48,233 --> 00:00:49,505
+Is the next hop reachable?
+
+23
+00:00:49,630 --> 00:00:50,710
+Does a route exist?
+
+24
+00:00:50,823 --> 00:00:51,755
+Is the port open?
+
+25
+00:00:51,880 --> 00:00:53,210
+Is the certificate valid?
+
+26
+00:00:53,301 --> 00:00:54,892
+Is the app returning the right thing?
+
+27
+00:00:55,005 --> 00:00:57,914
+Each answer removes half the problem space.
+
+28
+00:00:58,841 --> 00:01:01,091
+Now, the version for a ten-year-old.
+
+29
+00:01:01,205 --> 00:01:03,557
+You write a letter, seal it in an envelope,
+
+30
+00:01:03,648 --> 00:01:05,500
+and write the name of who should open it.
+
+31
+00:01:05,625 --> 00:01:07,091
+You add the street address.
+
+32
+00:01:07,216 --> 00:01:09,432
+The post office puts it in a mail bag for
+
+33
+00:01:09,432 --> 00:01:10,682
+the next sorting office,
+
+34
+00:01:10,795 --> 00:01:12,227
+and a truck drives it there.
+
+35
+00:01:12,318 --> 00:01:14,852
+Nobody along the way reads the letter.
+
+36
+00:01:15,786 --> 00:01:16,558
+That's layering:
+
+37
+00:01:16,706 --> 00:01:18,842
+each layer only reads its own label.
+
+38
+00:01:18,945 --> 00:01:20,717
+Sealing is TLS.
+
+39
+00:01:20,842 --> 00:01:21,877
+The name is the port.
+
+40
+00:01:22,001 --> 00:01:24,558
+The street address is the IP address:
+
+41
+00:01:24,558 --> 00:01:28,445
+20 bytes for IPv4, 40 for IPv6.
+
+42
+00:01:28,570 --> 00:01:30,672
+The mail bag is the Ethernet frame:
+
+43
+00:01:30,820 --> 00:01:34,001
+14 bytes, plus a 4-byte check sequence.
+
+44
+00:01:34,908 --> 00:01:36,805
+The best lesson is the mail bag.
+
+45
+00:01:36,919 --> 00:01:39,089
+An Ethernet frame is rebuilt at every
+
+46
+00:01:39,089 --> 00:01:42,237
+router, while the IP address stays the same
+
+47
+00:01:42,237 --> 00:01:43,010
+end to end.
+
+48
+00:01:43,135 --> 00:01:44,998
+NAT is the famous exception.
+
+49
+00:01:45,112 --> 00:01:45,976
+The weak spot?
+
+50
+00:01:46,089 --> 00:01:48,498
+No post office re-sends a lost letter in
+
+51
+00:01:48,498 --> 00:01:49,464
+milliseconds.
+
+52
+00:01:49,578 --> 00:01:51,180
+TCP does it all the time.
+
+53
+00:01:52,108 --> 00:01:52,767
+Next:
+
+54
+00:01:52,767 --> 00:01:54,244
+two models side by side,
+
+55
+00:01:54,244 --> 00:01:55,358
+and one packet's journey.
+
+56
+00:01:58,341 --> 00:01:59,557
+Episode two:
+
+57
+00:01:59,841 --> 00:02:01,659
+two models, one Internet,
+
+58
+00:02:01,795 --> 00:02:03,795
+and a single packet's journey through both.
+
+59
+00:02:05,041 --> 00:02:06,791
+OSI is a reference model:
+
+60
+00:02:06,927 --> 00:02:09,291
+seven layers, with precise words for each
+
+61
+00:02:09,291 --> 00:02:09,916
+job.
+
+62
+00:02:10,030 --> 00:02:11,859
+Its protocols mostly faded,
+
+63
+00:02:11,859 --> 00:02:13,348
+but its vocabulary won:
+
+64
+00:02:13,564 --> 00:02:17,018
+every L2 switch and L7 firewall is OSI
+
+65
+00:02:17,018 --> 00:02:17,734
+talking.
+
+66
+00:02:17,836 --> 00:02:21,075
+TCP/IP is the implementation model:
+
+67
+00:02:21,257 --> 00:02:23,052
+four layers describing what host software
+
+68
+00:02:23,052 --> 00:02:25,416
+actually does, with sessions and formats
+
+69
+00:02:25,416 --> 00:02:26,973
+folded into the application.
+
+70
+00:02:27,908 --> 00:02:30,726
+Most textbooks teach a five-layer blend.
+
+71
+00:02:30,839 --> 00:02:31,714
+A simple rule:
+
+72
+00:02:31,964 --> 00:02:33,737
+use OSI numbers to talk,
+
+73
+00:02:33,737 --> 00:02:36,680
+TCP/IP to write code, and the five-layer
+
+74
+00:02:36,680 --> 00:02:37,601
+model to learn.
+
+75
+00:02:38,496 --> 00:02:41,144
+Watch one request move through both models.
+
+76
+00:02:41,258 --> 00:02:42,564
+Down the sender's stack,
+
+77
+00:02:42,712 --> 00:02:44,371
+each layer adds its own header:
+
+78
+00:02:44,564 --> 00:02:46,883
+ports, then addresses, then a frame for the
+
+79
+00:02:46,883 --> 00:02:47,689
+next hop.
+
+80
+00:02:47,814 --> 00:02:50,610
+On the wire, only layer 1 is physical.
+
+81
+00:02:50,712 --> 00:02:52,973
+Everything else is agreed-upon bytes.
+
+82
+00:02:53,098 --> 00:02:55,655
+Then up the receiver, each layer reads only
+
+83
+00:02:55,655 --> 00:02:56,553
+its own label.
+
+84
+00:02:59,596 --> 00:03:00,778
+Now, what breaks where.
+
+85
+00:03:00,880 --> 00:03:01,778
+Application:
+
+86
+00:03:01,880 --> 00:03:03,051
+a 404.
+
+87
+00:03:03,164 --> 00:03:04,085
+Presentation:
+
+88
+00:03:04,187 --> 00:03:05,448
+certificate errors.
+
+89
+00:03:05,551 --> 00:03:06,119
+Session:
+
+90
+00:03:06,119 --> 00:03:07,153
+surprise logouts.
+
+91
+00:03:07,267 --> 00:03:07,926
+Transport:
+
+92
+00:03:07,926 --> 00:03:08,869
+timeouts.
+
+93
+00:03:08,983 --> 00:03:09,585
+Network:
+
+94
+00:03:09,710 --> 00:03:10,948
+no route to host.
+
+95
+00:03:11,062 --> 00:03:11,869
+Data link:
+
+96
+00:03:12,017 --> 00:03:13,585
+VLAN mismatches.
+
+97
+00:03:13,778 --> 00:03:14,426
+Physical:
+
+98
+00:03:14,562 --> 00:03:17,119
+bad cables and CRC errors.
+
+99
+00:03:18,030 --> 00:03:19,041
+A useful habit:
+
+100
+00:03:19,177 --> 00:03:21,291
+troubleshoot bottom-up when nothing works,
+
+101
+00:03:21,291 --> 00:03:23,245
+and top-down when one thing doesn't.
+
+102
+00:03:23,348 --> 00:03:24,882
+And the end-to-end argument,
+
+103
+00:03:24,973 --> 00:03:28,155
+from 1984, explains the Internet's shape:
+
+104
+00:03:28,291 --> 00:03:30,643
+keep the core simple, and put intelligence
+
+105
+00:03:30,643 --> 00:03:31,700
+in the endpoints.
+
+106
+00:03:32,619 --> 00:03:33,392
+One myth:
+
+107
+00:03:33,392 --> 00:03:35,664
+TCP/IP replaced OSI.
+
+108
+00:03:35,778 --> 00:03:36,301
+No.
+
+109
+00:03:36,426 --> 00:03:40,073
+OSI is the vocabulary, TCP/IP is the
+
+110
+00:03:40,073 --> 00:03:41,028
+implementation.
+
+111
+00:03:41,142 --> 00:03:42,130
+And one fact:
+
+112
+00:03:42,278 --> 00:03:44,994
+layers 5 and 6 exist, just not as headers.
+
+113
+00:03:45,108 --> 00:03:46,948
+Their jobs moved into TLS,
+
+114
+00:03:46,948 --> 00:03:49,085
+QUIC and app libraries.
+
+115
+00:03:50,008 --> 00:03:50,655
+Next:
+
+116
+00:03:50,814 --> 00:03:52,496
+how a page actually loads,
+
+117
+00:03:52,496 --> 00:03:53,348
+captured for real.
+
+118
+00:03:56,330 --> 00:03:57,670
+Episode three:
+
+119
+00:03:57,943 --> 00:03:59,636
+what really happens when you open a web
+
+120
+00:03:59,636 --> 00:04:01,602
+page, captured on a lab machine.
+
+121
+00:04:02,830 --> 00:04:05,580
+Opening a page is six conversations stacked
+
+122
+00:04:05,580 --> 00:04:06,489
+on one another.
+
+123
+00:04:06,591 --> 00:04:08,136
+ARP finds the way out.
+
+124
+00:04:08,250 --> 00:04:09,750
+DNS finds the server.
+
+125
+00:04:09,864 --> 00:04:11,591
+TCP opens a connection.
+
+126
+00:04:11,705 --> 00:04:13,148
+TLS makes it private.
+
+127
+00:04:13,250 --> 00:04:15,080
+HTTP asks for the page.
+
+128
+00:04:15,216 --> 00:04:17,102
+Then the browser fetches the rest.
+
+129
+00:04:19,141 --> 00:04:21,550
+Your laptop asks who has the gateway's IP,
+
+130
+00:04:21,630 --> 00:04:22,993
+to learn its MAC address.
+
+131
+00:04:23,095 --> 00:04:25,789
+DNS turns a name into an address.
+
+132
+00:04:25,902 --> 00:04:28,720
+TCP's handshake agrees on sequence numbers.
+
+133
+00:04:28,834 --> 00:04:32,368
+TLS 1.3 adds one round trip.
+
+134
+00:04:32,493 --> 00:04:35,391
+Then GET, 200 OK, and the rest rides the
+
+135
+00:04:35,391 --> 00:04:36,402
+same connection.
+
+136
+00:04:37,341 --> 00:04:39,091
+Here's the real handshake from tcpdump:
+
+137
+00:04:39,284 --> 00:04:42,386
+SYN, SYN-ACK, ACK.
+
+138
+00:04:42,500 --> 00:04:46,295
+The reply took 0.695 milliseconds on this
+
+139
+00:04:46,295 --> 00:04:47,250
+short path.
+
+140
+00:04:47,375 --> 00:04:49,216
+The ack is the client's sequence number plus
+
+141
+00:04:49,216 --> 00:04:49,761
+one.
+
+142
+00:04:49,898 --> 00:04:53,841
+And mss 1460 is each side's payload limit:
+
+143
+00:04:54,057 --> 00:04:56,080
+1500 minus 40.
+
+144
+00:04:57,019 --> 00:05:00,723
+The ClientHello is 1,551 bytes because of
+
+145
+00:05:00,723 --> 00:05:02,303
+post-quantum cryptography:
+
+146
+00:05:02,473 --> 00:05:05,098
+the hybrid key exchange's ML-KEM part alone
+
+147
+00:05:05,098 --> 00:05:07,678
+is a 1,184-byte key.
+
+148
+00:05:07,780 --> 00:05:10,939
+The server replied 7.6 milliseconds later.
+
+149
+00:05:11,030 --> 00:05:13,826
+On a short path, crypto and server work cost
+
+150
+00:05:13,826 --> 00:05:14,928
+more than distance.
+
+151
+00:05:15,841 --> 00:05:18,511
+Each layer takes a cut of the 1,500-byte
+
+152
+00:05:18,511 --> 00:05:19,159
+packet.
+
+153
+00:05:19,261 --> 00:05:22,670
+Minus 20 for IP, 20 for TCP,
+
+154
+00:05:22,682 --> 00:05:26,420
+and 12 for timestamps, leaves 1,448 bytes
+
+155
+00:05:26,420 --> 00:05:27,227
+for your data:
+
+156
+00:05:27,420 --> 00:05:29,886
+exactly the MSS the kernel reported.
+
+157
+00:05:30,796 --> 00:05:32,364
+curl tells the same story:
+
+158
+00:05:32,364 --> 00:05:35,569
+TCP done at 0.8 milliseconds,
+
+159
+00:05:35,569 --> 00:05:39,660
+TLS at 13.8, first byte at 21.9.
+
+160
+00:05:39,773 --> 00:05:40,796
+One more lesson:
+
+161
+00:05:40,989 --> 00:05:42,603
+this machine's DNS answered from a
+
+162
+00:05:42,603 --> 00:05:44,796
+benchmarking block, so a transparent proxy
+
+163
+00:05:44,796 --> 00:05:45,626
+was answering.
+
+164
+00:05:45,739 --> 00:05:47,648
+Always check your path before trusting a
+
+165
+00:05:47,648 --> 00:05:48,387
+measurement.
+
+166
+00:05:49,308 --> 00:05:49,978
+Next:
+
+167
+00:05:50,148 --> 00:05:52,433
+MTU black holes, the handshake race,
+
+168
+00:05:52,433 --> 00:05:53,489
+and congestion control.
+
+169
+00:05:56,451 --> 00:05:57,508
+Episode four:
+
+170
+00:05:57,610 --> 00:05:59,542
+the parts that separate knowing the layers
+
+171
+00:05:59,542 --> 00:06:00,781
+from running a network.
+
+172
+00:06:02,007 --> 00:06:04,950
+A tunnel adds a whole extra set of headers,
+
+173
+00:06:04,950 --> 00:06:07,996
+paid out of the same 1,500 bytes.
+
+174
+00:06:08,109 --> 00:06:10,007
+GRE costs 24.
+
+175
+00:06:10,132 --> 00:06:11,496
+VXLAN, 50.
+
+176
+00:06:11,609 --> 00:06:15,553
+WireGuard, 60, or 80 over IPv6.
+
+177
+00:06:15,655 --> 00:06:19,144
+WireGuard inside VXLAN costs 110 before your
+
+178
+00:06:19,144 --> 00:06:20,098
+data starts.
+
+179
+00:06:24,329 --> 00:06:26,579
+If a too-big packet has don't-fragment set,
+
+180
+00:06:26,659 --> 00:06:29,011
+the router drops it and sends back an ICMP
+
+181
+00:06:29,011 --> 00:06:29,829
+message.
+
+182
+00:06:29,931 --> 00:06:31,977
+If a firewall blocks that message,
+
+183
+00:06:31,977 --> 00:06:33,329
+the sender never learns,
+
+184
+00:06:33,329 --> 00:06:34,977
+and the connection hangs.
+
+185
+00:06:35,091 --> 00:06:37,488
+It's the classic VPN that loads one site
+
+186
+00:06:37,488 --> 00:06:38,375
+halfway.
+
+187
+00:06:39,307 --> 00:06:39,944
+Test it:
+
+188
+00:06:40,137 --> 00:06:44,216
+ping 1,473 bytes with don't-fragment set.
+
+189
+00:06:44,341 --> 00:06:46,239
+Add 28 bytes of headers,
+
+190
+00:06:46,239 --> 00:06:49,705
+that's 1,501, and the kernel refuses.
+
+191
+00:06:49,853 --> 00:06:50,557
+Fixes:
+
+192
+00:06:50,557 --> 00:06:53,523
+clamp the TCP MSS, set the tunnel MTU
+
+193
+00:06:53,523 --> 00:06:56,591
+honestly, or stop dropping too-big messages.
+
+194
+00:06:57,507 --> 00:07:00,189
+The handshake race on a 50 millisecond path.
+
+195
+00:07:00,303 --> 00:07:03,098
+TCP plus TLS 1.2:
+
+196
+00:07:03,314 --> 00:07:05,746
+four round trips, 200 milliseconds.
+
+197
+00:07:05,859 --> 00:07:07,530
+TLS 1.3:
+
+198
+00:07:07,655 --> 00:07:08,337
+three.
+
+199
+00:07:08,462 --> 00:07:10,757
+QUIC merges transport and TLS:
+
+200
+00:07:10,757 --> 00:07:11,280
+two.
+
+201
+00:07:11,382 --> 00:07:12,871
+Resumed QUIC:
+
+202
+00:07:13,189 --> 00:07:15,848
+one, but that early data can be replayed,
+
+203
+00:07:15,950 --> 00:07:17,666
+so only for safe requests.
+
+204
+00:07:18,574 --> 00:07:20,494
+Why can a fast link feel slow?
+
+205
+00:07:20,642 --> 00:07:23,347
+Filling 1 gigabit at 50 milliseconds needs
+
+206
+00:07:23,347 --> 00:07:25,994
+6.25 megabytes in flight.
+
+207
+00:07:26,119 --> 00:07:27,494
+Without window scaling,
+
+208
+00:07:27,494 --> 00:07:31,165
+TCP caps near 10.5 megabits per second.
+
+209
+00:07:31,278 --> 00:07:35,438
+At 0.01 percent loss, one flow caps near 28
+
+210
+00:07:35,438 --> 00:07:36,994
+megabits, whatever the link.
+
+211
+00:07:37,907 --> 00:07:39,635
+CUBIC, the Linux default,
+
+212
+00:07:39,646 --> 00:07:40,919
+reacts to loss.
+
+213
+00:07:41,032 --> 00:07:43,453
+BBR measures bandwidth and round-trip time
+
+214
+00:07:43,453 --> 00:07:44,169
+instead;
+
+215
+00:07:44,362 --> 00:07:47,350
+on Google's B4 network it delivered 2 to 25
+
+216
+00:07:47,350 --> 00:07:48,862
+times CUBIC's throughput.
+
+217
+00:07:48,987 --> 00:07:49,771
+The takeaway:
+
+218
+00:07:49,782 --> 00:07:51,566
+bandwidth doesn't fix latency.
+
+219
+00:07:51,680 --> 00:07:52,828
+Halve the round-trip time,
+
+220
+00:07:52,953 --> 00:07:54,475
+and both ceilings double.
+
+221
+00:07:55,407 --> 00:07:56,078
+Next:
+
+222
+00:07:56,089 --> 00:07:57,430
+the 2026 stack.
+
+223
+00:08:00,407 --> 00:08:01,600
+Episode five:
+
+224
+00:08:01,725 --> 00:08:04,725
+the stack in 2026, and a toolkit to take
+
+225
+00:08:04,725 --> 00:08:05,350
+with you.
+
+226
+00:08:06,574 --> 00:08:09,176
+Data centres have many equal-cost paths.
+
+227
+00:08:09,289 --> 00:08:12,051
+ECMP hashes each flow's five-tuple to pick
+
+228
+00:08:12,051 --> 00:08:14,744
+one, so packets never arrive out of order.
+
+229
+00:08:14,880 --> 00:08:15,596
+The catch:
+
+230
+00:08:15,767 --> 00:08:18,733
+a huge elephant flow is stuck on one link,
+
+231
+00:08:18,812 --> 00:08:20,289
+and two elephants can collide.
+
+232
+00:08:21,184 --> 00:08:23,957
+VLANs give you 4,094 segments;
+
+233
+00:08:23,968 --> 00:08:27,252
+VXLAN's 24-bit ID gives about 16 million.
+
+234
+00:08:27,366 --> 00:08:30,559
+EVPN uses BGP to tell every switch where
+
+235
+00:08:30,559 --> 00:08:31,855
+each address lives.
+
+236
+00:08:31,980 --> 00:08:34,480
+And eBPF runs verified programs in the
+
+237
+00:08:34,480 --> 00:08:35,093
+kernel;
+
+238
+00:08:35,343 --> 00:08:37,218
+XDP runs them in the driver,
+
+239
+00:08:37,355 --> 00:08:39,741
+up to 24 million packets per second on one
+
+240
+00:08:39,741 --> 00:08:40,389
+core.
+
+241
+00:08:41,296 --> 00:08:44,227
+Zero trust, defined by NIST in 2020,
+
+242
+00:08:44,239 --> 00:08:47,046
+drops the idea that inside means trusted.
+
+243
+00:08:47,171 --> 00:08:49,659
+A policy decision point judges every request
+
+244
+00:08:49,659 --> 00:08:52,193
+by identity, device health and behaviour.
+
+245
+00:08:52,318 --> 00:08:54,659
+The same person on an out-of-date laptop can
+
+246
+00:08:54,659 --> 00:08:56,773
+be refused a minute after being allowed.
+
+247
+00:08:57,696 --> 00:09:00,696
+In AI training, one slow or lossy link can
+
+248
+00:09:00,696 --> 00:09:01,946
+hold back the whole job.
+
+249
+00:09:02,059 --> 00:09:04,218
+These fabrics use RDMA:
+
+250
+00:09:04,502 --> 00:09:06,559
+a network card writes straight into another
+
+251
+00:09:06,559 --> 00:09:07,605
+machine's memory.
+
+252
+00:09:07,707 --> 00:09:10,593
+RDMA over converged Ethernet runs it on IP
+
+253
+00:09:10,593 --> 00:09:13,571
+networks, and Ultra Ethernet sprays packets
+
+254
+00:09:13,571 --> 00:09:15,014
+across many paths.
+
+255
+00:09:15,139 --> 00:09:17,230
+The transport is moving into the network
+
+256
+00:09:17,230 --> 00:09:17,798
+card.
+
+257
+00:09:18,696 --> 00:09:23,252
+HTTP/3 is on 41.2 percent of websites,
+
+258
+00:09:23,252 --> 00:09:25,514
+but carried 21 percent of Cloudflare's
+
+259
+00:09:25,514 --> 00:09:27,321
+requests in 2025.
+
+260
+00:09:27,434 --> 00:09:28,991
+Support is not usage.
+
+261
+00:09:29,116 --> 00:09:31,741
+And 52 percent of human traffic Cloudflare
+
+262
+00:09:31,741 --> 00:09:33,946
+saw was post-quantum encrypted.
+
+263
+00:09:34,874 --> 00:09:35,749
+Your toolkit:
+
+264
+00:09:35,908 --> 00:09:38,930
+curl and dig up top, openssl for TLS,
+
+265
+00:09:38,930 --> 00:09:41,578
+ss for transport, ping and mtr for the
+
+266
+00:09:41,578 --> 00:09:44,589
+network, ip neigh and ethtool at the link.
+
+267
+00:09:44,703 --> 00:09:46,749
+When something breaks, name the layer,
+
+268
+00:09:46,771 --> 00:09:48,976
+run one command, and cut the problem in
+
+269
+00:09:48,976 --> 00:09:49,692
+half.
+
+270
+00:09:50,618 --> 00:09:51,721
+That's the series.
+
+271
+00:09:51,857 --> 00:09:53,027
+Thanks for learning along with me.
+

@@ -1,0 +1,188 @@
+1
+00:00:00,096 --> 00:00:02,183
+Your AI agent can think and plan.
+
+2
+00:00:02,392 --> 00:00:04,683
+But on its own, it has no hands.
+
+3
+00:00:04,880 --> 00:00:07,267
+It can't book an order, or call your API.
+
+4
+00:00:07,476 --> 00:00:09,516
+The Model Context Protocol gives it hands.
+
+5
+00:00:09,536 --> 00:00:13,883
+MCP is an open standard, like USB-C for AI tools.
+
+6
+00:00:14,079 --> 00:00:18,908
+Build a server once, and any MCP app, like Cursor, can plug in and use it.
+
+7
+00:00:18,928 --> 00:00:20,018
+There are three roles.
+
+8
+00:00:20,214 --> 00:00:23,119
+The host is the app you use, here, Cursor.
+
+9
+00:00:23,315 --> 00:00:26,592
+Its MCP client holds one connection per server.
+
+10
+00:00:26,789 --> 00:00:30,808
+And the server, our order-booking server, exposes the real capabilities.
+
+11
+00:00:30,828 --> 00:00:32,182
+They talk over a transport.
+
+12
+00:00:32,391 --> 00:00:36,052
+With stdio, the client launches the server as a local process.
+
+13
+00:00:36,261 --> 00:00:39,790
+With streamable HTTP, the server lives at a URL.
+
+14
+00:00:39,987 --> 00:00:40,706
+Ours supports both.
+
+15
+00:00:40,726 --> 00:00:42,332
+Servers offer three things.
+
+16
+00:00:42,529 --> 00:00:44,700
+Tools are actions, like book order.
+
+17
+00:00:44,897 --> 00:00:48,198
+Resources are data to read, like the product catalog.
+
+18
+00:00:48,394 --> 00:00:50,166
+And prompts are reusable templates.
+
+19
+00:00:50,186 --> 00:00:52,393
+Every message is JSON-RPC.
+
+20
+00:00:52,602 --> 00:00:57,045
+The client calls tools list, to learn each tool's name and input schema.
+
+21
+00:00:57,241 --> 00:00:59,930
+Then, tools call runs one, with arguments.
+
+22
+00:00:59,950 --> 00:01:00,980
+Here's today's lab.
+
+23
+00:01:01,176 --> 00:01:04,093
+A Python FastMCP server with static data.
+
+24
+00:01:04,313 --> 00:01:05,246
+Three customers.
+
+25
+00:01:05,491 --> 00:01:08,720
+Three products, including a webcam with zero stock.
+
+26
+00:01:08,929 --> 00:01:09,576
+And six tools.
+
+27
+00:01:09,596 --> 00:01:10,337
+Live call.
+
+28
+00:01:10,534 --> 00:01:14,892
+Book order, for customer C zero zero three, one wireless headset.
+
+29
+00:01:15,101 --> 00:01:19,976
+The server checks the customer and the stock, and returns O one zero zero three.
+
+30
+00:01:20,185 --> 00:01:21,623
+Seventy nine ninety nine.
+
+31
+00:01:21,820 --> 00:01:21,896
+Confirmed.
+
+32
+00:01:21,916 --> 00:01:22,885
+Now, the webcam.
+
+33
+00:01:23,082 --> 00:01:25,349
+Refused: only zero in stock.
+
+34
+00:01:25,558 --> 00:01:29,546
+The rules live in the server's code, so the model can't talk its way past them.
+
+35
+00:01:29,566 --> 00:01:31,473
+List orders shows the whole story.
+
+36
+00:01:31,669 --> 00:01:34,153
+O one zero zero one, confirmed.
+
+37
+00:01:34,350 --> 00:01:36,653
+O one zero zero two, cancelled.
+
+38
+00:01:36,862 --> 00:01:39,798
+And our new O one zero zero three, confirmed.
+
+39
+00:01:39,818 --> 00:01:44,273
+To plug it into Cursor, add one entry to m c p dot json.
+
+40
+00:01:44,470 --> 00:01:46,785
+Command, u v.
+
+41
+00:01:46,837 --> 00:01:50,676
+Args: run, dash dash script, server dot p y.
+
+42
+00:01:50,696 --> 00:01:52,962
+Switch it on, look for the green dot, and ask the agent.
+
+43
+00:01:52,982 --> 00:01:53,951
+Three takeaways.
+
+44
+00:01:54,148 --> 00:01:57,653
+MCP is the standard plug between agents and tools.
+
+45
+00:01:57,850 --> 00:02:02,846
+Servers expose tools, resources, and prompts, over JSON-RPC.
+
+46
+00:02:03,042 --> 00:02:05,658
+And rules in the server protect every client.
+
+47
+00:02:05,855 --> 00:02:07,040
+CypherMonkey Labs.
+

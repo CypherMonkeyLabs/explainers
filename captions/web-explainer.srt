@@ -1,0 +1,480 @@
+1
+00:00:00,120 --> 00:00:02,009
+You run over fifty web projects.
+
+2
+00:00:02,009 --> 00:00:05,682
+Type one address, and seven invisible stops happen before a single
+
+3
+00:00:05,682 --> 00:00:06,627
+pixel appears.
+
+4
+00:00:06,997 --> 00:00:08,992
+What even is a pages.dev address?
+
+5
+00:00:08,992 --> 00:00:10,879
+Follow one request to find out.
+
+6
+00:00:11,249 --> 00:00:13,438
+Meet Pip. Pip is a single web request,
+
+7
+00:00:13,438 --> 00:00:15,836
+and leaves a rainbow ribbon at every stop.
+
+8
+00:00:16,206 --> 00:00:18,489
+By the end, that ribbon is your map of the web.
+
+9
+00:00:19,006 --> 00:00:21,911
+Red: the name. cyphermonkeylabs.com is rented,
+
+10
+00:00:21,911 --> 00:00:23,770
+not owned, from a registrar.
+
+11
+00:00:23,770 --> 00:00:25,513
+Here, Squarespace Domains.
+
+12
+00:00:25,883 --> 00:00:29,501
+The registrar tells the .com registry which nameservers speak
+
+13
+00:00:29,501 --> 00:00:32,005
+for your name. Yours point to Cloudflare.
+
+14
+00:00:32,375 --> 00:00:34,731
+Orange: find. Names are for humans.
+
+15
+00:00:34,731 --> 00:00:36,663
+Computers need IP addresses.
+
+16
+00:00:37,033 --> 00:00:39,999
+Pip asks a resolver, a librarian doing the legwork.
+
+17
+00:00:40,369 --> 00:00:42,969
+No cached answer? It asks a root server:
+
+18
+00:00:42,969 --> 00:00:45,037
+ask .com. The .com server says:
+
+19
+00:00:45,037 --> 00:00:46,870
+ask Cloudflare. Cloudflare,
+
+20
+00:00:46,870 --> 00:00:49,115
+the authoritative server, answers.
+
+21
+00:00:49,485 --> 00:00:52,856
+Thirteen root names, but more than two thousand copies worldwide.
+
+22
+00:00:53,226 --> 00:00:56,469
+Answers are records. A for an IPv4 address,
+
+23
+00:00:56,469 --> 00:01:00,195
+AAAA for IPv6, CNAME, a nickname for another name,
+
+24
+00:01:00,195 --> 00:01:03,231
+TXT, a note that often proves ownership.
+
+25
+00:01:03,601 --> 00:01:04,918
+Each has a time-to-live,
+
+26
+00:01:04,918 --> 00:01:06,140
+so resolvers reuse it.
+
+27
+00:01:06,510 --> 00:01:08,864
+Yellow: connect. Pip needs a road.
+
+28
+00:01:08,864 --> 00:01:10,660
+Classic traffic uses TCP:
+
+29
+00:01:10,660 --> 00:01:13,571
+a handshake, then a separate TLS handshake.
+
+30
+00:01:13,941 --> 00:01:18,949
+HTTP/3 runs on QUIC over UDP and folds TLS into one handshake:
+
+31
+00:01:18,949 --> 00:01:20,619
+fewer round trips.
+
+32
+00:01:20,989 --> 00:01:23,337
+Your site's first visit uses TCP,
+
+33
+00:01:23,337 --> 00:01:25,686
+but its headers advertise HTTP/3,
+
+34
+00:01:25,686 --> 00:01:28,733
+so next time the browser can switch to QUIC.
+
+35
+00:01:29,103 --> 00:01:33,119
+Green: lock. TLS checks a certificate proving the server really
+
+36
+00:01:33,119 --> 00:01:34,798
+is cyphermonkeylabs.com,
+
+37
+00:01:34,798 --> 00:01:37,316
+then encrypts everything: the padlock.
+
+38
+00:01:37,686 --> 00:01:40,310
+Blue: ask. Pip delivers an HTTP request,
+
+39
+00:01:40,310 --> 00:01:43,233
+GET the homepage, but not to the real server.
+
+40
+00:01:43,603 --> 00:01:45,800
+Your DNS points to Cloudflare's edge:
+
+41
+00:01:45,800 --> 00:01:47,891
+a nearby shop in a worldwide chain.
+
+42
+00:01:48,261 --> 00:01:50,479
+Indigo: fetch. The edge checks its shelf.
+
+43
+00:01:51,061 --> 00:01:52,719
+Real receipts from your site:
+
+44
+00:01:52,719 --> 00:01:54,528
+first request for a style sheet,
+
+45
+00:01:54,528 --> 00:01:56,136
+EXPIRED. Back to the source.
+
+46
+00:01:56,136 --> 00:01:58,549
+Second request: HIT, straight off the shelf.
+
+47
+00:01:58,919 --> 00:02:00,751
+The homepage HTML says DYNAMIC:
+
+48
+00:02:00,751 --> 00:02:03,527
+Cloudflare didn't cache it and passed it through.
+
+49
+00:02:03,897 --> 00:02:05,714
+Where's the source? The origin:
+
+50
+00:02:05,714 --> 00:02:08,466
+GitHub Pages, the workshop that holds your files,
+
+51
+00:02:08,466 --> 00:02:10,595
+with its own cache behind Cloudflare.
+
+52
+00:02:10,965 --> 00:02:14,273
+Violet: paint. The HTML arrives as text.
+
+53
+00:02:14,273 --> 00:02:18,258
+The browser parses it into a tree called the DOM,
+
+54
+00:02:18,258 --> 00:02:20,288
+and CSS into the CSSOM.
+
+55
+00:02:20,658 --> 00:02:22,659
+It merges them into a render tree,
+
+56
+00:02:22,659 --> 00:02:24,923
+measures the layout, and paints pixels.
+
+57
+00:02:24,923 --> 00:02:27,239
+JavaScript can change that tree anytime,
+
+58
+00:02:27,239 --> 00:02:28,871
+so heavy scripts feel slow.
+
+59
+00:02:29,241 --> 00:02:31,588
+Seven colors. One request. Pixels.
+
+60
+00:02:32,241 --> 00:02:33,755
+Now, two kinds of kitchen.
+
+61
+00:02:33,755 --> 00:02:35,269
+A static site is a bakery:
+
+62
+00:02:35,269 --> 00:02:37,489
+everything baked ahead of time at build,
+
+63
+00:02:37,489 --> 00:02:38,801
+then handed out as-is.
+
+64
+00:02:38,801 --> 00:02:40,113
+That's your main site.
+
+65
+00:02:40,483 --> 00:02:42,656
+A server-rendered site cooks to order:
+
+66
+00:02:42,656 --> 00:02:44,001
+code runs per request,
+
+67
+00:02:44,001 --> 00:02:46,329
+often as a serverless function on Vercel.
+
+68
+00:02:46,699 --> 00:02:49,450
+Frontend is what reaches the browser:
+
+69
+00:02:49,450 --> 00:02:51,195
+HTML, CSS, JavaScript,
+
+70
+00:02:51,195 --> 00:02:53,275
+built with React, or Astro,
+
+71
+00:02:53,275 --> 00:02:57,301
+which ships plain HTML plus small islands of JavaScript.
+
+72
+00:02:57,671 --> 00:03:00,372
+Backend is the kitchen behind the wall:
+
+73
+00:03:00,372 --> 00:03:02,319
+APIs, functions, databases.
+
+74
+00:03:02,319 --> 00:03:06,653
+Your Supabase project is Postgres plus login plus auto-made APIs.
+
+75
+00:03:07,023 --> 00:03:10,452
+And a login wall? Try cypher-university.pages.dev:
+
+76
+00:03:10,452 --> 00:03:14,961
+before any page, Cloudflare Access bounces you to a sign-in screen.
+
+77
+00:03:14,961 --> 00:03:16,613
+Before: anyone. After:
+
+78
+00:03:16,613 --> 00:03:18,073
+only who you allow.
+
+79
+00:03:18,443 --> 00:03:23,420
+So, pages.dev. Every platform hands each project a free address:
+
+80
+00:03:23,420 --> 00:03:25,982
+name.github.io, name.pages.dev,
+
+81
+00:03:25,982 --> 00:03:27,446
+name.vercel.app.
+
+82
+00:03:27,816 --> 00:03:29,647
+Push to main, that's production.
+
+83
+00:03:29,647 --> 00:03:31,020
+Push to another branch,
+
+84
+00:03:31,020 --> 00:03:34,173
+you get a preview. Cloudflare even prefixes a random hash.
+
+85
+00:03:34,543 --> 00:03:38,255
+A custom domain is just DNS pointing your nice name at that free
+
+86
+00:03:38,255 --> 00:03:40,111
+address, usually with a CNAME.
+
+87
+00:03:40,481 --> 00:03:42,418
+Quick quiz. Three addresses:
+
+88
+00:03:42,418 --> 00:03:44,718
+a preview, hash.project.pages.dev;
+
+89
+00:03:44,718 --> 00:03:46,595
+the main project.pages.dev;
+
+90
+00:03:46,595 --> 00:03:48,713
+and your Access-protected site.
+
+91
+00:03:48,713 --> 00:03:50,892
+Which are public? Three seconds.
+
+92
+00:03:53,662 --> 00:03:56,964
+The first two. Cloudflare previews are public unless you turn
+
+93
+00:03:56,964 --> 00:04:00,214
+on protection, and Vercel's Deployment Protection scope is a
+
+94
+00:04:00,214 --> 00:04:02,195
+per-project setting worth checking.
+
+95
+00:04:02,565 --> 00:04:04,067
+Cost lives in four meters:
+
+96
+00:04:04,067 --> 00:04:05,870
+bandwidth, function invocations,
+
+97
+00:04:05,870 --> 00:04:07,472
+database, and build minutes.
+
+98
+00:04:07,842 --> 00:04:09,264
+Free tiers are capped.
+
+99
+00:04:09,264 --> 00:04:12,055
+GitHub Pages: a soft hundred gigabytes a month.
+
+100
+00:04:12,055 --> 00:04:14,790
+Cloudflare Pages: five hundred builds a month.
+
+101
+00:04:14,790 --> 00:04:18,456
+Vercel Hobby: a hundred gigabytes and a million function calls,
+
+102
+00:04:18,456 --> 00:04:19,878
+and it's for personal,
+
+103
+00:04:19,878 --> 00:04:21,410
+non-commercial use only.
+
+104
+00:04:21,780 --> 00:04:23,606
+Risk lives in five places.
+
+105
+00:04:23,606 --> 00:04:25,614
+One: secrets in the frontend.
+
+106
+00:04:25,614 --> 00:04:29,874
+Anything marked public in a Next.js build is baked into JavaScript
+
+107
+00:04:29,874 --> 00:04:31,273
+everyone downloads.
+
+108
+00:04:31,643 --> 00:04:35,598
+Two: Supabase tables exposed through its auto-made API with Row
+
+109
+00:04:35,598 --> 00:04:37,664
+Level Security off can be read,
+
+110
+00:04:37,664 --> 00:04:41,265
+and often written, by anyone holding the public anon key.
+
+111
+00:04:41,635 --> 00:04:43,101
+Three: public previews.
+
+112
+00:04:43,101 --> 00:04:46,306
+Four: dangling DNS. Delete a site but leave its record,
+
+113
+00:04:46,306 --> 00:04:48,696
+and someone else can claim that address.
+
+114
+00:04:49,066 --> 00:04:50,554
+Five: the forgotten site.
+
+115
+00:04:50,554 --> 00:04:52,041
+With over fifty projects,
+
+116
+00:04:52,041 --> 00:04:53,375
+inventory is security.
+
+117
+00:04:53,745 --> 00:04:56,033
+So here's the whole web on one screen:
+
+118
+00:04:56,033 --> 00:04:57,668
+Name, Find, Connect, Lock,
+
+119
+00:04:57,668 --> 00:05:00,337
+Ask, Fetch, Paint. Seven colors, one request.
+
+120
+00:05:00,707 --> 00:05:02,734
+Now go count your fifty-plus projects.
+
